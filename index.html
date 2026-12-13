@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#e2f1f3">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex,nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uZjCBkg9tKLh19YDdX2p7hbz//lRqp28qEfhHHStZNg='; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9u7pt5ST7Bk13UChKHikTrxoOOI1d0hM5D8B/dggw58='; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <title>Darío A. Gutiérrez</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4NCA4NCI+PHJlY3Qgd2lkdGg9Ijg0IiBoZWlnaHQ9Ijg0IiByeD0iMTgiIGZpbGw9IiMwNzQ2NTIiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3IDIwKSIgZmlsbD0ibm9uZSI+CiAgICAgICAgPGRlZnM+CiAgICAgICAgICA8bWFzayBpZD0ib3Zlci1nIiBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4PSIwIiB5PSIwIiB3aWR0aD0iNzAiIGhlaWdodD0iNDQiIHN0eWxlPSJtYXNrLXR5cGU6bHVtaW5hbmNlIj4KICAgICAgICAgICAgPHJlY3Qgd2lkdGg9IjcwIiBoZWlnaHQ9IjQ0IiBmaWxsPSJ3aGl0ZSIvPgogICAgICAgICAgICA8cGF0aCBkPSJNNDcuMjUgM0ExOSAxOSAwIDAgMCAyOC4yNSAyMiIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSI5LjciLz4KICAgICAgICAgIDwvbWFzaz4KICAgICAgICAgIDxtYXNrIGlkPSJvdmVyLWQiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHg9IjAiIHk9IjAiIHdpZHRoPSI3MCIgaGVpZ2h0PSI0NCIgc3R5bGU9Im1hc2stdHlwZTpsdW1pbmFuY2UiPgogICAgICAgICAgICA8cmVjdCB3aWR0aD0iNzAiIGhlaWdodD0iNDQiIGZpbGw9IndoaXRlIi8+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik0xNy43NSA0MUExOSAxOSAwIDAgMCAzNi43NSAyMiIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSI5LjciLz4KICAgICAgICAgIDwvbWFzaz4KICAgICAgICA8L2RlZnM+CiAgICAgICAgPHBhdGggbWFzaz0idXJsKCNvdmVyLWcpIiBkPSJNMy4zIDNIMTcuNzVBMTkgMTkgMCAxIDEgMTcuNzUgNDFIMy4zWiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjQuOCIvPgogICAgICAgIDxwYXRoIG1hc2s9InVybCgjb3Zlci1kKSIgZD0iTTYwLjY4NSA4LjU2NUExOSAxOSAwIDEgMCA2Ni4yNSAyMkg0OS4wNSIgc3Ryb2tlPSIjYTFlZGYzIiBzdHJva2Utd2lkdGg9IjQuOCIvPgogICAgICA8L2c+PC9zdmc+">
   <style>
@@ -420,6 +420,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
     .pair { display: grid; grid-template-columns: 2fr 3fr; gap: 1rem; min-width: 0 }
     form > div, .pair > div { min-width: 0 }
     .note { color: #32545b; font-size: .875rem; line-height: 1.5; margin-top: .875rem; text-align: center }
+    #demo-error { color: #962e2e; font-size: .875rem; line-height: 1.5; text-align: center; margin: 0 }
+    #demo-error:not(:empty) { margin-top: .875rem }
+    #demo input[aria-invalid="true"] { border-color: #962e2e }
     .copy { display: block; padding: .5rem; min-height: 2.75rem; margin: .25rem auto 0; color: var(--sea); border: none; background: none; text-underline-offset: .25em; font-size: .9375rem }
     @media (prefers-reduced-motion: no-preference) {
       nav a::after { transition: transform .18s ease-out }
@@ -557,18 +560,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
     </section>
     <section id="login" aria-labelledby="login-title" hidden>
       <h1 id="login-title" tabindex="-1">Login</h1>
-      <form id="demo" autocomplete="off" method="post" aria-describedby="demo-note">
+      <form id="demo" autocomplete="off" method="post" aria-describedby="demo-note demo-error" novalidate>
         <div>
           <label for="user">Username</label>
-          <input id="user" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80">
+          <input id="user" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" required>
         </div>
         <div>
           <label for="pass">Password</label>
-          <input id="pass" type="password" autocomplete="new-password" maxlength="128">
+          <input id="pass" type="password" autocomplete="new-password" maxlength="128" required>
         </div>
         <button class="primary" type="submit">Login</button>
       </form>
-      <p class="note" role="status" id="demo-note">Preview only. Please use sample details.</p>
+      <p id="demo-error" role="alert"></p>
+      <p class="note" id="demo-note">Preview only. Please use sample details.</p>
     </section>
     <section id="contact" aria-labelledby="contact-title" hidden>
       <h1 id="contact-title" tabindex="-1">Contact</h1>
@@ -631,12 +635,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   const links = Array.from(document.querySelectorAll('header a'));
   const sections = Array.from(document.querySelectorAll('main section'));
   const demo = byId('demo');
-  const loginNotice = byId('demo-note').textContent;
+  const loginUser = byId('user');
+  const loginPass = byId('pass');
+  const loginError = byId('demo-error');
   const draftNotice = byId('draft-note').textContent;
+
+  function clearLoginError() {
+    loginError.textContent = '';
+    loginUser.removeAttribute('aria-invalid');
+    loginPass.removeAttribute('aria-invalid');
+  }
 
   function clearDemo() {
     demo.reset();
-    byId('demo-note').textContent = loginNotice;
+    clearLoginError();
   }
 
   function showView(focus) {
@@ -669,11 +681,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   window.addEventListener('pagehide', clearDemo);
   showView(false);
 
-  // The preview never reads, serializes or transmits the login fields.
+  // Local preview only: check presence, never store or transmit credentials.
+  demo.addEventListener('input', clearLoginError);
   demo.addEventListener('submit', event => {
     event.preventDefault();
+    clearLoginError();
+    const missingUser = !loginUser.value.trim();
+    const missingPass = !loginPass.value.trim();
+    if (missingUser || missingPass) {
+      if (missingUser) loginUser.setAttribute('aria-invalid', 'true');
+      if (missingPass) loginPass.setAttribute('aria-invalid', 'true');
+      loginError.textContent = missingUser && missingPass
+        ? 'Please enter your username and password.'
+        : missingUser ? 'Please enter your username.' : 'Please enter your password.';
+      (missingUser ? loginUser : loginPass).focus();
+      return;
+    }
     demo.reset();
-    byId('demo-note').textContent = 'Login is disabled in this preview. Fields cleared.';
+    loginError.textContent = 'Access denied. Incorrect username or password.';
   });
 
   const message = byId('message');
